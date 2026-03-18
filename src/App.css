@@ -1,0 +1,334 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Carto Plugin — Theme-Adaptive Stylesheet (Light + Dark Mode)
+   All colors use Framer CSS variables or neutral alpha channels.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Root Container ── */
+main {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+                 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    background: var(--framer-color-bg);
+    color: var(--framer-color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollable Body ── */
+.app-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.app-body::-webkit-scrollbar {
+    width: 4px;
+}
+
+.app-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.app-body::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.2);
+    border-radius: 4px;
+}
+
+/* ── Sticky Footer ── */
+.app-footer {
+    flex-shrink: 0;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--framer-color-divider, rgba(128, 128, 128, 0.15));
+    background: var(--framer-color-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   iOS Segmented Control
+   ═══════════════════════════════════════════════════════════════════ */
+.segmented-control {
+    display: flex;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--framer-color-bg-tertiary, rgba(128, 128, 128, 0.1));
+}
+
+.seg-btn {
+    flex: 1;
+    padding: 7px 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--framer-color-text);
+    opacity: 0.5;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.1px;
+}
+
+.seg-btn.active {
+    background: var(--framer-color-bg);
+    color: var(--framer-color-text);
+    opacity: 1;
+    border: 1px solid var(--framer-color-divider, rgba(128, 128, 128, 0.2));
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08),
+                0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.seg-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Form Rows
+   ═══════════════════════════════════════════════════════════════════ */
+.field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-row label,
+.color-row label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--framer-color-text);
+    opacity: 0.5;
+}
+
+/* ── Unified Inputs ── */
+.field-row input[type="text"],
+.field-row input[type="number"],
+.field-row select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--framer-color-divider, rgba(128, 128, 128, 0.2));
+    background: var(--framer-color-bg-tertiary, rgba(128, 128, 128, 0.1));
+    color: var(--framer-color-text);
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-row input[type="text"]:focus,
+.field-row input[type="number"]:focus,
+.field-row select:focus {
+    border-color: var(--framer-color-tint, #0A84FF);
+    box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.2);
+}
+
+.field-row input[type="text"]::placeholder,
+.field-row input[type="number"]::placeholder {
+    color: var(--framer-color-text-tertiary, rgba(128, 128, 128, 0.5));
+}
+
+/* Select dropdown chevron */
+.field-row select {
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 36px;
+    line-height: 1.4;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+}
+
+/* Dropdown option items */
+.field-row select option {
+    background-color: var(--framer-color-bg);
+    color: var(--framer-color-text);
+}
+
+/* ── Range Slider ── */
+.field-row input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+    accent-color: var(--framer-color-tint, #0A84FF);
+    height: 4px;
+}
+
+.slider-value {
+    float: right;
+    font-family: "SF Mono", SFMono-Regular, ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--framer-color-text);
+    opacity: 0.4;
+    font-weight: 400;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Search Row
+   ═══════════════════════════════════════════════════════════════════ */
+.search-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.search-row input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+.search-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid var(--framer-color-divider, rgba(128, 128, 128, 0.2));
+    background: var(--framer-color-bg-tertiary, rgba(128, 128, 128, 0.1));
+    color: var(--framer-color-text);
+    opacity: 0.6;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.search-btn:hover:not(:disabled) {
+    opacity: 1;
+    background: var(--framer-color-bg-secondary, rgba(128, 128, 128, 0.15));
+}
+
+.search-btn:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+/* ── Selected Location Pill ── */
+.selected-location {
+    font-size: 11px;
+    color: #34C759;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(52, 199, 89, 0.08);
+    border: 1px solid rgba(52, 199, 89, 0.15);
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Coordinate / Dimension Row
+   ═══════════════════════════════════════════════════════════════════ */
+.coord-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.coord-row input[type="number"] {
+    flex: 1;
+    min-width: 0;
+}
+
+.dim-separator {
+    font-size: 14px;
+    color: var(--framer-color-text);
+    opacity: 0.3;
+    flex-shrink: 0;
+    font-weight: 300;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Color Picker Row
+   ═══════════════════════════════════════════════════════════════════ */
+.color-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.color-picker-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.color-hex {
+    font-size: 12px;
+    font-family: "SF Mono", SFMono-Regular, ui-monospace, monospace;
+    color: var(--framer-color-text);
+    opacity: 0.4;
+}
+
+.color-row input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--framer-color-divider, rgba(128, 128, 128, 0.2));
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 0;
+    background: none;
+    transition: border-color 0.2s ease;
+}
+
+.color-row input[type="color"]:hover {
+    border-color: var(--framer-color-divider, rgba(128, 128, 128, 0.35));
+}
+
+.color-row input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.color-row input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Status Message
+   ═══════════════════════════════════════════════════════════════════ */
+.status {
+    font-size: 12px;
+    color: var(--framer-color-text);
+    opacity: 0.6;
+    text-align: center;
+    line-height: 1.4;
+    padding: 0 4px;
+}
+
+.status.error {
+    color: #FF3B30;
+    opacity: 1;
+}
+
+.status.success {
+    color: #34C759;
+    opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Generate Button
+   ═══════════════════════════════════════════════════════════════════ */
+button.framer-button-primary {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+button.framer-button-primary:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
