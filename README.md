@@ -14,7 +14,7 @@ Carto is a beautifully designed, powerful Framer plugin that allows you to insta
 If you want to clone this repository, run the plugin locally, or modify the code:
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/carto-plugin.git
+   git clone https://github.com/mokshsinghdangi/carto-plugin.git
    cd carto-plugin
    ```
 2. Install dependencies:
