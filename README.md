@@ -14,16 +14,16 @@ Carto is a beautifully designed, powerful Framer plugin that allows you to insta
 If you want to clone this repository, run the plugin locally, or modify the code:
 1. Clone the repository:
    ```bash
-   git clone https://github.com/mokshsinghdangi/carto-plugin.git
+   git clone https://github.com/yourusername/carto-plugin.git
    cd carto-plugin
    ```
 2. Install dependencies:
    ```bash
-   npm install
+   yarn install
    ```
 3. Start the development server:
    ```bash
-   npm run dev
+   yarn dev
    ```
 4. Open a project in Framer, go to **Plugins** -> **Development** -> **New Plugin...** and enter your local dev URL (usually `http://localhost:5173`).
 
