@@ -1,12 +1,12 @@
 # Carto
-### Instant Vector City Maps for Framer
+### Instant High-Resolution City Maps for Framer
 
-Carto is a beautifully designed, powerful Framer plugin that allows you to instantly generate customizable, high-quality vector city maps directly onto your canvas. 
+Carto is a beautifully designed, powerful Framer plugin that allows you to instantly generate customizable, high-quality city maps directly onto your canvas. 
 
 ## Features
 - **Zero Cost**: Completely free to use, powered by OpenStreetMap and Nominatim data.
-- **True SVG Vectors**: Generates infinitely scalable vector shape layers (with an automatic high-res PNG fallback for extremely large geographic areas).
-- **Exact Pixel Dimensions**: Generate maps at precise sizes, perfect for Desktop Heroes, Square Cards, or Mobile layouts.
+- **Performance Optimized**: Generates lightweight PNGs so your Framer canvas and live website never lag, no matter how complex the city grid is.
+- **Exact Pixel Dimensions**: Generate perfectly sized map images, perfect for Desktop Heroes, Square Cards, or Mobile layouts.
 - **Highly Customizable**: Adjust the background color, road line color, line thickness, and geographic radius to perfectly match your site's aesthetic.
 - **Theme Adaptive**: The plugin UI has a premium Apple/macOS aesthetic that natively supports both Framer's Light and Dark modes.
 
